@@ -1,0 +1,31 @@
+scalar UUID
+
+enum Role{
+    ADMIN,
+    USER,
+    GUEST
+}
+
+type User {
+    id: UUID
+    active: Boolean
+    email: String
+    role: Role
+}
+
+input UserInput{
+    active: Boolean
+    email: String
+    role: Role
+}
+
+type Query {
+    users: [User!]!
+    user(id: UUID): User
+}
+
+type Mutation {
+    updateUser(input: UserInput!): User!
+    createUser(input: UserInput!): User!
+}
+

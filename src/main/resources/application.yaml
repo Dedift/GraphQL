@@ -1,3 +1,18 @@
 spring:
   application:
     name: GraphQL
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/graphql_db}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
+server:
+  port: ${SERVER_PORT:8080}
