@@ -2,6 +2,12 @@ databaseChangeLog:
   - changeSet:
       id: 001-create-users-table
       author: stas
+      preConditions:
+        - onFail: MARK_RAN
+        - onError: HALT
+        - not:
+            tableExists:
+              tableName: users
       changes:
         - createTable:
             tableName: users
@@ -27,6 +33,17 @@ databaseChangeLog:
                   type: VARCHAR(32)
                   constraints:
                     nullable: false
+  - changeSet:
+      id: 002-add-users-email-unique-constraint
+      author: stas
+      preConditions:
+        - onFail: MARK_RAN
+        - onError: HALT
+        - not:
+            uniqueConstraintExists:
+              tableName: users
+              constraintName: uk_users_email
+      changes:
         - addUniqueConstraint:
             tableName: users
             columnNames: email
