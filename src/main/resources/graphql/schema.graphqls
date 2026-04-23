@@ -1,3 +1,6 @@
+extend schema
+@link(url: "https://specs.apollo.dev/federation/v2.7", import: ["@key"])
+
 scalar UUID
 
 enum Role{
@@ -6,8 +9,8 @@ enum Role{
     GUEST
 }
 
-type User {
-    id: UUID
+type User @key(fields: "id") {
+    id: UUID!
     active: Boolean
     email: String
     role: Role
